@@ -1,0 +1,22 @@
+# Environment
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Data — photos and derived artifacts are large / private; don't commit them.
+data/raw_photos/*
+data/extracted_faces/*
+data/scored/*
+data/morphs/*
+data/models/*
+data/embeddings.npz
+data/scoring_model.pkl
+data/tags.csv
+data/people.json
+data/people_meta.json
+
+# Keep the directory structure without the contents.
+!data/raw_photos/.gitkeep
+!data/extracted_faces/.gitkeep

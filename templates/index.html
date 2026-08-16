@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Murty Faces — Tagging</title>
+  <style>
+    :root { --bg:#12141a; --panel:#1c1f28; --line:#2b2f3a; --fg:#e8eaf0;
+            --muted:#9aa0ad; --accent:#4da3ff; --murty:#ff5a8a; --ok:#38d39f; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+           background:var(--bg); color:var(--fg); }
+    header { padding:10px 16px; border-bottom:1px solid var(--line);
+             display:flex; align-items:center; gap:16px; }
+    header h1 { font-size:16px; margin:0; font-weight:600; }
+    .progress-wrap { flex:1; }
+    .bar { height:8px; background:var(--panel); border-radius:6px; overflow:hidden; }
+    .bar > i { display:block; height:100%; width:0; background:var(--accent);
+               transition:width .2s; }
+    .counts { font-size:13px; color:var(--muted); margin-top:3px; }
+    main { display:grid; grid-template-columns:minmax(260px,380px) 1fr;
+           gap:20px; padding:20px; align-items:start; }
+    .card { background:var(--panel); border:1px solid var(--line);
+            border-radius:12px; padding:14px; }
+    .face-img { width:100%; border-radius:8px; display:block; background:#000; }
+    .context-img { width:100%; border-radius:8px; display:block; }
+    .meta { font-size:12px; color:var(--muted); margin-top:8px; }
+    label { display:block; font-size:12px; color:var(--muted); margin:12px 0 5px; }
+    input[type=text] { width:100%; padding:10px 12px; font-size:15px;
+        background:var(--bg); border:1px solid var(--line); border-radius:8px;
+        color:var(--fg); }
+    input[type=text]:focus { outline:2px solid var(--accent); border-color:transparent; }
+    .known { font-size:11px; color:var(--ok); height:14px; margin-top:4px; }
+    .seg { display:flex; gap:6px; }
+    .seg button, .toggle { flex:1; padding:9px; border-radius:8px; cursor:pointer;
+        background:var(--bg); border:1px solid var(--line); color:var(--fg);
+        font-size:14px; }
+    .seg button.active { background:var(--accent); border-color:var(--accent);
+        color:#08111f; font-weight:600; }
+    /* Side control: Murty highlights in the Murty color when active. */
+    #side button.active[data-v="murty"] {
+        background:var(--murty); border-color:var(--murty); color:#2a0512; }
+    #side button.active[data-v="none"] {
+        background:var(--accent); border-color:var(--accent); color:#08111f; }
+    #side button.active { font-weight:600; }
+    .row { display:flex; gap:10px; margin-top:16px; }
+    .row button { flex:1; padding:12px; border-radius:9px; cursor:pointer;
+        font-size:15px; border:1px solid var(--line); background:var(--bg);
+        color:var(--fg); }
+    #submit { background:var(--ok); border-color:var(--ok); color:#05231a;
+        font-weight:700; }
+    #skip { color:#ffb35a; }
+    kbd { background:#000; border:1px solid var(--line); border-radius:4px;
+          padding:1px 5px; font-size:11px; }
+    .legend { font-size:11px; color:var(--muted); margin-top:14px; line-height:1.9; }
+    .done { text-align:center; padding:60px 20px; font-size:20px; color:var(--ok); }
+    .hint { color:var(--muted); font-size:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧬 Murty Faces</h1>
+    <div class="progress-wrap">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="counts" id="counts">loading…</div>
+    </div>
+    <a href="/people" style="color:var(--accent);text-decoration:none;
+       font-size:13px;white-space:nowrap">People &amp; generations →</a>
+  </header>
+
+  <main id="main">
+    <!-- Left: the face crop being tagged -->
+    <section class="card">
+      <img id="face" class="face-img" alt="face crop" />
+      <div class="meta" id="facemeta"></div>
+      <label for="name">Person name <span class="hint">(type, Enter submits)</span></label>
+      <input id="name" type="text" list="people" autocomplete="off"
+             placeholder="e.g. Aunt Sudha" />
+      <datalist id="people"></datalist>
+      <div class="known" id="known"></div>
+
+      <label>Family</label>
+      <div class="seg" id="side">
+        <button data-v="murty" type="button">Murty</button>
+        <button data-v="none" type="button" class="active">Not Murty</button>
+      </div>
+
+      <label>Sex</label>
+      <div class="seg" id="sex">
+        <button data-v="male" type="button">Male</button>
+        <button data-v="female" type="button">Female</button>
+        <button data-v="unknown" type="button" class="active">Unknown</button>
+      </div>
+
+      <label for="branch">Branch / subfamily <span class="hint">(optional)</span></label>
+      <input id="branch" type="text" autocomplete="off" placeholder="e.g. Bengaluru" />
+
+      <div class="row">
+        <button id="submit" type="button">Submit ⏎</button>
+        <button id="skip" type="button">Skip</button>
+        <button id="undo" type="button">Undo</button>
+      </div>
+
+      <div class="legend">
+        <kbd>Enter</kbd> submit &nbsp; <kbd>Alt</kbd>+<kbd>M</kbd> Murty
+        &nbsp; <kbd>Alt</kbd>+<kbd>O</kbd> not Murty<br/>
+        <kbd>Alt</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> male/female/unknown<br/>
+        <kbd>Alt</kbd>+<kbd>S</kbd> skip &nbsp; <kbd>Alt</kbd>+<kbd>Z</kbd> undo
+        &nbsp; <kbd>Alt</kbd>+<kbd>N</kbd> focus name
+      </div>
+    </section>
+
+    <!-- Right: source photo for context -->
+    <section class="card">
+      <div class="hint" id="ctxlabel">In photo:</div>
+      <img id="context" class="context-img" alt="source photo" style="margin-top:8px" />
+    </section>
+  </main>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+    let current = null;         // current face payload
+    let people = {};            // name -> {murty_side, sex, branch}
+    let sex = "unknown";
+    let side = "none";          // maternal | paternal | none
+
+    function setPeople(list) {
+      people = {};
+      const dl = el("people");
+      dl.innerHTML = "";
+      for (const p of list) {
+        people[p.name.toLowerCase()] = p;
+        const o = document.createElement("option");
+        o.value = p.name;
+        dl.appendChild(o);
+      }
+    }
+
+    function setSeg(id, v) {
+      for (const b of el(id).querySelectorAll("button"))
+        b.classList.toggle("active", b.dataset.v === v);
+    }
+    function setSex(v) { sex = v; setSeg("sex", v); }
+    function setSide(v) { side = v; setSeg("side", v); }
+
+    function resetForm() {
+      el("name").value = "";
+      el("branch").value = "";
+      el("known").textContent = "";
+      setSex("unknown");
+      setSide("none");
+    }
+
+    function renderProgress(p) {
+      const pct = p.total ? Math.round((p.decided / p.total) * 100) : 0;
+      el("bar").style.width = pct + "%";
+      el("counts").textContent =
+        `${p.tagged} tagged · ${p.skipped} skipped · ${p.remaining} left `
+        + `— ${p.decided}/${p.total} (${pct}%)`;
+    }
+
+    function renderFace(data) {
+      renderProgress(data.progress);
+      setPeople(data.people);
+      if (data.done || !data.face) {
+        el("main").innerHTML =
+          '<div class="done">🎉 All faces decided! '
+          + `${data.progress.tagged} tagged, ${data.progress.skipped} skipped.`
+          + '<div class="hint" style="margin-top:12px">'
+          + 'Next: <code>python build_model.py</code></div></div>';
+        return;
+      }
+      current = data.face;
+      el("face").src = current.crop_url + "?t=" + Date.now();
+      el("context").src = current.context_url + "?t=" + Date.now();
+      el("facemeta").textContent =
+        `${current.face_width}×${current.face_height}px`
+        + (current.confidence ? ` · conf ${current.confidence}` : "")
+        + ` · ${current.source_photo}`;
+      resetForm();
+      el("name").focus();
+    }
+
+    function prefillFromName() {
+      const key = el("name").value.trim().toLowerCase();
+      const p = people[key];
+      if (p) {
+        setSide(p.murty_side || "none");
+        setSex(p.sex || "unknown");
+        el("branch").value = p.branch || "";
+        el("known").textContent = `known person · ${p.count} tagged so far`;
+      } else {
+        el("known").textContent = "";
+      }
+    }
+
+    async function post(url, body) {
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body || {}),
+      });
+      return r.json();
+    }
+
+    async function submit() {
+      const name = el("name").value.trim();
+      if (!name) { el("name").focus(); el("name").placeholder = "name required…"; return; }
+      const data = await post("/api/tag", {
+        filename: current.filename, person_name: name,
+        murty_side: side, sex: sex, branch: el("branch").value.trim(),
+      });
+      if (!data.ok) { alert(data.error || "tag failed"); return; }
+      renderFace(data);
+    }
+
+    async function skip() {
+      if (!current) return;
+      renderFace(await post("/api/skip", { filename: current.filename }));
+    }
+
+    async function undo() {
+      renderFace(await post("/api/undo", {}));
+    }
+
+    // Wiring
+    el("name").addEventListener("input", prefillFromName);
+    el("side").addEventListener("click", (e) => {
+      if (e.target.dataset.v) setSide(e.target.dataset.v);
+    });
+    el("sex").addEventListener("click", (e) => {
+      if (e.target.dataset.v) setSex(e.target.dataset.v);
+    });
+    el("submit").addEventListener("click", submit);
+    el("skip").addEventListener("click", skip);
+    el("undo").addEventListener("click", undo);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.altKey) { e.preventDefault(); submit(); return; }
+      if (!e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (k === "m") { e.preventDefault(); setSide("murty"); }
+      else if (k === "o") { e.preventDefault(); setSide("none"); }
+      else if (k === "1") { e.preventDefault(); setSex("male"); }
+      else if (k === "2") { e.preventDefault(); setSex("female"); }
+      else if (k === "3") { e.preventDefault(); setSex("unknown"); }
+      else if (k === "s") { e.preventDefault(); skip(); }
+      else if (k === "z") { e.preventDefault(); undo(); }
+      else if (k === "n") { e.preventDefault(); el("name").focus(); }
+    });
+
+    // Boot
+    fetch("/api/next").then((r) => r.json()).then(renderFace);
+  </script>
+</body>
+</html>

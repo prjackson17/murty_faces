@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Murty Faces — People &amp; Generations</title>
+  <style>
+    :root { --bg:#12141a; --panel:#1c1f28; --line:#2b2f3a; --fg:#e8eaf0;
+            --muted:#9aa0ad; --accent:#4da3ff; --murty:#ff5a8a; --ok:#38d39f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+           background:var(--bg); color:var(--fg); }
+    header { padding:12px 18px; border-bottom:1px solid var(--line);
+             display:flex; align-items:center; gap:16px; }
+    header h1 { font-size:16px; margin:0; }
+    header a { color:var(--accent); text-decoration:none; font-size:13px; }
+    .intro { padding:14px 18px; color:var(--muted); font-size:13px;
+             max-width:920px; line-height:1.6; }
+    .intro b { color:var(--fg); }
+    .wrap { padding:0 18px 40px; }
+    h2 { font-size:14px; color:var(--accent); margin:22px 0 8px;
+         border-bottom:1px solid var(--line); padding-bottom:6px; }
+    h2 .w { color:var(--muted); font-weight:400; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+            gap:12px; }
+    .card { background:var(--panel); border:1px solid var(--line);
+            border-radius:10px; padding:10px; display:flex; gap:10px; }
+    .card.murty { border-left:3px solid var(--murty); }
+    .thumb { width:64px; height:64px; border-radius:8px; object-fit:cover;
+             background:#000; flex:none; }
+    .fields { flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; }
+    input, select { width:100%; padding:6px 8px; background:var(--bg);
+             color:var(--fg); border:1px solid var(--line); border-radius:6px;
+             font-size:13px; }
+    input.name { font-weight:600; font-size:14px; }
+    .two { display:flex; gap:5px; }
+    .two > * { flex:1; }
+    .save { font-size:11px; height:12px; color:var(--ok); opacity:0;
+            transition:opacity .15s; }
+    .save.show { opacity:1; }
+    .muted { color:var(--muted); }
+    .faces { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+    .fthumb { width:40px; height:40px; border-radius:5px; object-fit:cover;
+              cursor:pointer; border:2px solid transparent; }
+    .fthumb:hover { border-color:var(--accent); }
+    .fthumb.ex { opacity:.35; border-color:#ff5a5a; filter:grayscale(1); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>👪 People &amp; Generations</h1>
+    <a href="/">← back to tagging</a>
+    <span id="summary" class="muted" style="margin-left:auto;font-size:13px"></span>
+  </header>
+
+  <div class="intro">
+    Organized by <b>generation</b> from the grandparents: <b>0 = grandparent</b>
+    (weighted most), 1 = parent, 2 = grandchild, 3 = great-grandchild — each step
+    down counts less (weight = 0.5<sup>generation</sup>). You can also fix any
+    person's <b>name, family (Murty / not), sex, or branch</b> here — edits apply
+    to all of that person's faces. <b>Click a face thumbnail to exclude it</b>
+    from the model (sunglasses, heavy blur, bad angles) — it stays tagged but
+    won't affect scoring or morphs. Non-Murty people don't affect scoring.
+    Changes save instantly; then re-run
+    <code>build_model.py</code> / <code>build_morph.py</code>.
+  </div>
+
+  <div class="wrap" id="wrap">loading…</div>
+
+  <script>
+    const GEN_LABELS = {0:"0 · Grandparent",1:"1 · Parent",2:"2 · Grandchild",
+                        3:"3 · Great-grandchild",4:"4",5:"5",6:"6"};
+
+    function flash(el){ el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),700); }
+
+    async function save(person, patch, saveEl){
+      const r = await fetch("/api/update_person",{
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify(Object.assign({name:person.name}, patch)),
+      }).then(r=>r.json());
+      if(!r.ok){ alert(r.error||"save failed"); return false; }
+      if(patch.new_name) person.name = r.name;   // track rename
+      if("generation" in patch) { render(); }    // re-group on generation change
+      else { saveEl.textContent = "saved ✓"; flash(saveEl); }
+      return true;
+    }
+
+    function opt(v,label,sel){ return `<option value="${v}" ${sel?"selected":""}>${label}</option>`; }
+
+    function facesHtml(p){
+      return (p.faces||[]).map(f =>
+        `<img class="fthumb ${f.exclude?'ex':''}" src="${f.crop_url}" data-fn="${f.filename}"
+              title="${f.exclude?'excluded — click to include':'click to exclude (e.g. sunglasses)'}">`
+      ).join("");
+    }
+
+    function card(p){
+      const el = document.createElement("div");
+      el.className = "card" + (p.murty_side!=="none" ? " murty" : "");
+      const thumb = p.crop_url ? `<img class="thumb" src="${p.crop_url}">` : `<div class="thumb"></div>`;
+      let gen = `<option value="">— gen unset —</option>`;
+      for(let g=0; g<=6; g++) gen += opt(g, GEN_LABELS[g], p.generation===g);
+      const side =
+        opt("murty","Murty",p.murty_side==="murty") +
+        opt("none","Not Murty",p.murty_side==="none");
+      const sex =
+        opt("male","Male",p.sex==="male") + opt("female","Female",p.sex==="female") +
+        opt("unknown","Unknown",p.sex==="unknown");
+      el.innerHTML = `${thumb}
+        <div class="fields">
+          <input class="name" value="${p.name.replace(/"/g,'&quot;')}" title="rename">
+          <div class="two">
+            <select class="side">${side}</select>
+            <select class="sex">${sex}</select>
+          </div>
+          <input class="branch" placeholder="branch (optional)" value="${(p.branch||'').replace(/"/g,'&quot;')}">
+          <select class="gen">${gen}</select>
+          <div class="save"></div>
+          <div class="muted" style="font-size:11px">${p.count} face${p.count===1?"":"s"} · click a face to exclude it from the model</div>
+          <div class="faces">${facesHtml(p)}</div>
+        </div>`;
+      const s = el.querySelector(".save");
+      const nm = el.querySelector(".name");
+      nm.addEventListener("change", ()=>{ if(nm.value.trim()&&nm.value.trim()!==p.name) save(p,{new_name:nm.value.trim()},s); });
+      el.querySelector(".side").addEventListener("change", e=>save(p,{murty_side:e.target.value},s));
+      el.querySelector(".sex").addEventListener("change", e=>save(p,{sex:e.target.value},s));
+      el.querySelector(".branch").addEventListener("change", e=>save(p,{branch:e.target.value},s));
+      el.querySelector(".gen").addEventListener("change", e=>save(p,{generation:e.target.value===""?null:parseInt(e.target.value,10)},s));
+      el.querySelectorAll(".fthumb").forEach(img=>{
+        img.addEventListener("click", async ()=>{
+          const willExclude = !img.classList.contains("ex");
+          const r = await fetch("/api/face_exclude",{
+            method:"POST", headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({filename:img.dataset.fn, exclude:willExclude}),
+          }).then(r=>r.json());
+          if(!r.ok){ alert(r.error||"failed"); return; }
+          img.classList.toggle("ex", willExclude);
+          img.title = willExclude?'excluded — click to include':'click to exclude (e.g. sunglasses)';
+          const ff = (p.faces||[]).find(x=>x.filename===img.dataset.fn);
+          if(ff) ff.exclude = willExclude;         // keep in-memory state in sync
+          s.textContent = "saved ✓"; flash(s);
+        });
+      });
+      return el;
+    }
+
+    let PEOPLE = [];
+    function render(){
+      const wrap = document.getElementById("wrap");
+      wrap.innerHTML = "";
+      // group by generation; unset last
+      const groups = {};
+      for(const p of PEOPLE){
+        const k = (p.generation===null||p.generation===undefined) ? "unset" : p.generation;
+        (groups[k] = groups[k] || []).push(p);
+      }
+      const murty = PEOPLE.filter(p=>p.murty_side!=="none");
+      const setCount = murty.filter(p=>p.generation!==null&&p.generation!==undefined).length;
+      document.getElementById("summary").textContent =
+        `${setCount}/${murty.length} Murty people have a generation set`;
+
+      const keys = Object.keys(groups).filter(k=>k!=="unset").map(Number).sort((a,b)=>a-b);
+      if("unset" in groups) keys.push("unset");
+      for(const k of keys){
+        const isU = k==="unset";
+        const h = document.createElement("h2");
+        const w = isU ? "" : ` <span class="w">· weight ${Math.pow(0.5,k).toFixed(3)}</span>`;
+        h.innerHTML = (isU ? "No generation set" : (GEN_LABELS[k]||("Generation "+k))) +
+                      ` (${groups[k].length})` + w;
+        wrap.appendChild(h);
+        const g = document.createElement("div"); g.className="grid";
+        groups[k].sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>g.appendChild(card(p)));
+        wrap.appendChild(g);
+      }
+    }
+
+    fetch("/api/people_detail").then(r=>r.json()).then(d=>{ PEOPLE = d.people; render(); });
+  </script>
+</body>
+</html>

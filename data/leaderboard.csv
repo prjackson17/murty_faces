@@ -1,0 +1,57 @@
+rank,person,is_murty,murty_pct,cosine,generation,gen_avg_pct,vs_gen_avg,faces
+1,Julie Spencer,murty,79.7,0.4429,1,72.2,+7.5,2
+2,Uncle Jack Murty,murty,78.1,0.4237,1,72.2,+5.9,2
+3,Mary Kay Doyle,murty,78.0,0.4227,1,72.2,+5.8,3
+4,Michael Murty,murty,78.0,0.4225,1,72.2,+5.8,4
+5,Kendall Spencer,murty,74.8,0.3879,2,58.9,+15.9,1
+6,Tina Murty,murty,73.6,0.3760,1,72.2,+1.4,3
+7,Betsy Dell,murty,73.6,0.3757,1,72.2,+1.4,2
+8,Dan Murty,murty,70.8,0.3481,1,72.2,-1.4,2
+9,Meg Murty-Jackson,murty,70.4,0.3444,1,72.2,-1.8,3
+10,Morgan Jackson,murty,70.3,0.3441,2,58.9,+11.4,3
+11,Molly Murty,murty,68.6,0.3280,2,58.9,+9.7,4
+12,Joe Murty,murty,67.9,0.3215,1,72.2,-4.3,3
+13,Paul Murty,murty,67.9,0.3214,1,72.2,-4.3,3
+14,Chris Murty,murty,67.9,0.3214,1,72.2,-4.3,2
+15,Joshua Jones,murty,66.1,0.3059,2,58.9,+7.2,1
+16,Katie Murty,murty,66.1,0.3055,2,58.9,+7.2,2
+17,Brittany Semrau,murty,65.9,0.3038,2,58.9,+7.0,3
+18,Jack Murty,murty,65.7,0.3028,2,58.9,+6.9,5
+19,Kathy Murty,murty,64.2,0.2896,0,62.8,+1.4,3
+20,Matt Murty,murty,61.5,0.2665,2,58.9,+2.6,4
+21,Gerry Murty,murty,61.5,0.2664,0,62.8,-1.4,4
+22,Celina Murty,murty,60.9,0.2619,2,58.9,+2.0,2
+23,Pete Murty,murty,60.7,0.2603,1,72.2,-11.5,3
+24,Shawn Murty,murty,60.0,0.2544,2,58.9,+1.1,2
+25,Deb Murty,non-murty,59.2,0.2483,,,,2
+26,Ethan Dell,murty,57.2,0.2318,2,58.9,-1.7,2
+27,Lauren Murty,murty,57.2,0.2316,2,58.9,-1.7,1
+28,Sami Tran,murty,56.4,0.2252,2,58.9,-2.5,2
+29,Caitlin Spencer,murty,55.3,0.2165,2,58.9,-3.6,1
+30,Jonathan Dell,murty,53.3,0.2010,2,58.9,-5.6,3
+31,Stephen Murty,murty,53.2,0.2005,2,58.9,-5.7,1
+32,Kirsten Murty,murty,53.2,0.1999,2,58.9,-5.7,1
+33,Patty Kerber,non-murty,52.5,0.1947,,,,1
+34,Brigid Barnes,murty,52.0,0.1906,2,58.9,-6.9,1
+35,Carol Meier,non-murty,51.8,0.1890,,,,1
+36,Claire Semrau,murty,51.3,0.1853,3,39.8,+11.5,2
+37,Parker Jackson,murty,50.1,0.1760,2,58.9,-8.8,8
+38,Oliver Semrau,murty,49.6,0.1723,3,39.8,+9.8,3
+39,Ben Murty,murty,47.6,0.1562,2,58.9,-11.3,6
+40,Kevin Dell,non-murty,47.6,0.1562,,,,1
+41,Austin Semrau,murty,44.3,0.1305,3,39.8,+4.5,3
+42,Laurie Murty,non-murty,43.5,0.1242,,,,2
+43,Sue Murty,non-murty,42.0,0.1117,,,,4
+44,Brennan Dell,murty,41.6,0.1091,2,58.9,-17.3,2
+45,Nancy Murty,non-murty,41.5,0.1079,,,,2
+46,Bob Honch,non-murty,39.5,0.0920,,,,2
+47,Greg Semrau,non-murty,38.2,0.0808,,,,2
+48,Jackson Barnes,murty,37.6,0.0760,3,39.8,-2.2,1
+49,Jan Murty,non-murty,36.8,0.0693,,,,1
+50,Grace McIsaac,non-murty,36.7,0.0682,,,,3
+51,Quan Tran,non-murty,31.2,0.0202,,,,1
+52,Mark Jackson,non-murty,30.3,0.0119,,,,1
+53,Spencer Tran,murty,29.3,0.0024,3,39.8,-10.6,2
+54,Naomi Tran,murty,26.9,-0.0203,3,39.8,-12.9,2
+55,Quartnie Dell,non-murty,23.7,-0.0531,,,,1
+56,Marlene,non-murty,22.7,-0.0643,,,,1

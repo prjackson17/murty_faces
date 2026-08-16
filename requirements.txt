@@ -1,0 +1,31 @@
+# Core pipeline dependencies. Versions below match a known-good install on
+# Python 3.13 / macOS arm64. numpy + opencv are pulled in by insightface; the
+# pins here are what that resolved to.
+numpy==2.5.1
+pillow==12.3.0
+opencv-python==5.0.0.93
+scikit-learn==1.9.0        # Stage 3 logistic classifier + calibration
+pillow-heif==0.18.0        # iPhone HEIC/HEIF support (Stage 1 loading)
+
+# Stage 2 tagging web UI.
+Flask==3.1.3
+
+# Optional convenience: load paths/config from a local .env file.
+python-dotenv==1.0.1
+
+# --- Detector backend --------------------------------------------------------
+# DEFAULT: insightface (SCRFD). Best recall on multi-person group photos and
+# also produces the 512-d embeddings Stage 3 uses. Pure-pip wheels on Python
+# 3.13 / macOS arm64 (no dlib, no cmake). First run downloads the buffalo_l
+# model pack (~280 MB) to ~/.insightface/models.
+insightface==1.0.1
+onnxruntime==1.27.0
+
+# Fallback detectors (optional, install if you want them):
+# mediapipe==0.10.35        # --detector mediapipe; light, but weak on group
+                          # photos (close single faces only).
+# face_recognition==1.3.0   # --detector face_recognition; dlib-based, needs
+                          # cmake + C++ toolchain (see README dlib note).
+
+# --- Optional alternative embedding model for Stage 3/4 ---------------------
+# deepface==0.0.93          # if you add a deepface embedding backend

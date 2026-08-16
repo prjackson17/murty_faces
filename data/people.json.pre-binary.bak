@@ -1,0 +1,294 @@
+{
+  "Austin Semrau": {
+    "branch": "Semrau",
+    "count": 3,
+    "generation": 3,
+    "murty_side": "maternal",
+    "sex": "male"
+  },
+  "Ben Murty": {
+    "branch": "Quinn",
+    "count": 4,
+    "generation": 2,
+    "murty_side": "paternal",
+    "sex": "male"
+  },
+  "Brennan Dell": {
+    "branch": "",
+    "count": 2,
+    "generation": 2,
+    "murty_side": "maternal",
+    "sex": "male"
+  },
+  "Brigid Barnes": {
+    "branch": "",
+    "count": 1,
+    "generation": 2,
+    "murty_side": "maternal",
+    "sex": "female"
+  },
+  "Brittany Semrau": {
+    "branch": "",
+    "count": 2,
+    "generation": 2,
+    "murty_side": "paternal",
+    "sex": "female"
+  },
+  "Caitlin Spencer": {
+    "branch": "",
+    "count": 1,
+    "generation": 2,
+    "murty_side": "maternal",
+    "sex": "female"
+  },
+  "Celina Murty": {
+    "branch": "",
+    "count": 2,
+    "generation": 2,
+    "murty_side": "paternal",
+    "sex": "female"
+  },
+  "Chris Murty": {
+    "branch": "",
+    "count": 1,
+    "generation": 1,
+    "murty_side": "paternal",
+    "sex": "male"
+  },
+  "Claire Semrau": {
+    "branch": "",
+    "count": 2,
+    "generation": 3,
+    "murty_side": "maternal",
+    "sex": "female"
+  },
+  "Deb Murty": {
+    "branch": "",
+    "count": 1,
+    "murty_side": "none",
+    "sex": "female"
+  },
+  "Ethan Dell": {
+    "branch": "",
+    "count": 2,
+    "generation": 2,
+    "murty_side": "maternal",
+    "sex": "male"
+  },
+  "Gerry Murty": {
+    "branch": "",
+    "count": 3,
+    "generation": 0,
+    "murty_side": "paternal",
+    "sex": "male"
+  },
+  "Grace McIsaac": {
+    "branch": "",
+    "count": 1,
+    "murty_side": "none",
+    "sex": "female"
+  },
+  "Greg Semrau": {
+    "branch": "Semrau",
+    "count": 1,
+    "murty_side": "none",
+    "sex": "male"
+  },
+  "Jack Murty": {
+    "branch": "Quinn",
+    "count": 5,
+    "generation": 2,
+    "murty_side": "paternal",
+    "sex": "male"
+  },
+  "Jackson Barnes": {
+    "branch": "",
+    "count": 1,
+    "generation": 3,
+    "murty_side": "maternal",
+    "sex": "male"
+  },
+  "Jan Murty": {
+    "branch": "",
+    "count": 1,
+    "murty_side": "none",
+    "sex": "female"
+  },
+  "Jonathan Dell": {
+    "branch": "Dell",
+    "count": 3,
+    "generation": 2,
+    "murty_side": "maternal",
+    "sex": "male"
+  },
+  "Josh Jones": {
+    "branch": "",
+    "count": 1,
+    "generation": 2,
+    "murty_side": "maternal",
+    "sex": "male"
+  },
+  "Julie Spencer": {
+    "branch": "",
+    "count": 1,
+    "generation": 1,
+    "murty_side": "paternal",
+    "sex": "female"
+  },
+  "Kathy Murty": {
+    "branch": "",
+    "count": 2,
+    "generation": 0,
+    "murty_side": "maternal",
+    "sex": "female"
+  },
+  "Katie Murty": {
+    "branch": "Quinn",
+    "count": 1,
+    "generation": 2,
+    "murty_side": "paternal",
+    "sex": "female"
+  },
+  "Kendall Spencer": {
+    "branch": "",
+    "count": 1,
+    "generation": 2,
+    "murty_side": "maternal",
+    "sex": "female"
+  },
+  "Kirsten Murty": {
+    "branch": "",
+    "count": 1,
+    "generation": 2,
+    "murty_side": "paternal",
+    "sex": "female"
+  },
+  "Lauren Murty": {
+    "branch": "Quinn",
+    "count": 1,
+    "generation": 2,
+    "murty_side": "paternal",
+    "sex": "female"
+  },
+  "Lucas Semrau": {
+    "branch": "",
+    "count": 1,
+    "generation": 3,
+    "murty_side": "maternal",
+    "sex": "male"
+  },
+  "Mark Jackson": {
+    "branch": "",
+    "count": 1,
+    "murty_side": "none",
+    "sex": "male"
+  },
+  "Marlene": {
+    "branch": "",
+    "count": 1,
+    "murty_side": "none",
+    "sex": "female"
+  },
+  "Mary Kay Doyle": {
+    "branch": "",
+    "count": 2,
+    "generation": 1,
+    "murty_side": "paternal",
+    "sex": "female"
+  },
+  "Matt Murty": {
+    "branch": "Quinn",
+    "count": 4,
+    "generation": 2,
+    "murty_side": "paternal",
+    "sex": "male"
+  },
+  "Meg Murty-Jackson": {
+    "branch": "Murty-Jackson",
+    "count": 2,
+    "generation": 1,
+    "murty_side": "paternal",
+    "sex": "female"
+  },
+  "Michael Murty": {
+    "branch": "",
+    "count": 2,
+    "generation": 1,
+    "murty_side": "paternal",
+    "sex": "male"
+  },
+  "Molly Murty": {
+    "branch": "Quinn",
+    "count": 3,
+    "generation": 2,
+    "murty_side": "paternal",
+    "sex": "female"
+  },
+  "Morgan Jackson": {
+    "branch": "Murty-Jackson",
+    "count": 3,
+    "generation": 2,
+    "murty_side": "maternal",
+    "sex": "female"
+  },
+  "Oliver Semrau": {
+    "branch": "Semrau",
+    "count": 3,
+    "generation": 3,
+    "murty_side": "maternal",
+    "sex": "male"
+  },
+  "Parker Jackson": {
+    "branch": "Jackson",
+    "count": 8,
+    "generation": 2,
+    "murty_side": "maternal",
+    "sex": "male"
+  },
+  "Patty Kerber": {
+    "branch": "",
+    "count": 1,
+    "murty_side": "none",
+    "sex": "female"
+  },
+  "Pete Murty": {
+    "branch": "",
+    "count": 1,
+    "generation": 1,
+    "murty_side": "paternal",
+    "sex": "male"
+  },
+  "Quartnie Dell": {
+    "branch": "",
+    "count": 1,
+    "murty_side": "none",
+    "sex": "female"
+  },
+  "Shawn Murty": {
+    "branch": "",
+    "count": 1,
+    "generation": 2,
+    "murty_side": "paternal",
+    "sex": "male"
+  },
+  "Stephen Murty": {
+    "branch": "",
+    "count": 1,
+    "generation": 2,
+    "murty_side": "paternal",
+    "sex": "male"
+  },
+  "Sue Murty": {
+    "branch": "Quinn",
+    "count": 2,
+    "murty_side": "none",
+    "sex": "female"
+  },
+  "Uncle Jack Murty": {
+    "branch": "",
+    "count": 1,
+    "generation": 1,
+    "murty_side": "paternal",
+    "sex": "male"
+  }
+}
